@@ -1,0 +1,563 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BusinessPro Admin Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* LOGIN */
+
+#loginSection {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 400px;
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px #00000012;
+}
+
+.login-box h1 {
+    text-align: center;
+    color: #2563eb;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+#loginButton {
+    width: 100%;
+    margin-top: 12px;
+}
+
+#loginError {
+    color: #dc2626;
+    text-align: center;
+    margin-top: 12px;
+}
+
+/* DASHBOARD */
+
+#dashboard {
+    display: none;
+    min-height: 100vh;
+}
+
+header {
+    background: #0f172a;
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+header button {
+    background: #dc2626;
+}
+
+.dashboard-content {
+    padding: 30px 5%;
+}
+
+.dashboard-content h2 {
+    margin-bottom: 20px;
+}
+
+/* STATISTICS */
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000008;
+}
+
+.card h3 {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.card h1 {
+    color: #2563eb;
+    font-size: 30px;
+}
+
+/* WELCOME */
+
+.notice {
+    margin-top: 25px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* MESSAGES */
+
+.messages-section {
+    margin-top: 35px;
+}
+
+.messages-section h2 {
+    margin-bottom: 15px;
+}
+
+.message-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000008;
+    overflow-wrap: anywhere;
+}
+
+.message-card h3 {
+    color: #2563eb;
+    margin-bottom: 12px;
+}
+
+.message-card p {
+    margin: 9px 0;
+    color: #475569;
+    line-height: 1.5;
+}
+
+.message-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.reply-btn {
+    background: #16a34a;
+    text-decoration: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    display: inline-block;
+    font-size: 14px;
+}
+
+.call-btn {
+    background: #2563eb;
+    text-decoration: none;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 6px;
+    display: inline-block;
+    font-size: 14px;
+}
+
+#messagesStatus {
+    color: #64748b;
+    margin: 15px 0;
+}
+
+.refresh-btn {
+    margin-bottom: 15px;
+}
+
+.empty-message {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    color: #64748b;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .dashboard-content {
+        padding: 20px 4%;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ADMIN LOGIN -->
+
+<div id="loginSection">
+    <div class="login-box">
+
+        <h1>BusinessPro</h1>
+        <p>Admin Login Panel</p>
+
+        <form id="adminLoginForm">
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Admin Username"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Admin Password"
+                required
+            >
+
+            <button type="submit" id="loginButton">
+                Login to Dashboard
+            </button>
+
+            <div id="loginError"></div>
+
+        </form>
+    </div>
+</div>
+
+
+<!-- ADMIN DASHBOARD -->
+
+<div id="dashboard">
+
+    <header>
+        <h2>BusinessPro Admin</h2>
+        <button onclick="logout()">Logout</button>
+    </header>
+
+    <main class="dashboard-content">
+
+        <h2>Dashboard Overview</h2>
+
+        <!-- STATISTICS -->
+
+        <div class="stats">
+
+            <div class="card">
+                <h3>Total Customers</h3>
+                <h1 id="totalCustomers">0</h1>
+            </div>
+
+            <div class="card">
+                <h3>Total Messages</h3>
+                <h1 id="totalMessages">0</h1>
+            </div>
+
+        </div>
+
+        <!-- WELCOME -->
+
+        <div class="notice">
+            <h3>Welcome to BusinessPro Admin Dashboard</h3>
+            <p>
+                Manage your customer enquiries, contact details
+                and business communication from one place.
+            </p>
+        </div>
+
+        <!-- CUSTOMER MESSAGES -->
+
+        <section class="messages-section">
+
+            <h2>Customer Messages</h2>
+
+            <button class="refresh-btn" onclick="loadMessages()">
+                Refresh Messages
+            </button>
+
+            <p id="messagesStatus">Messages will appear here.</p>
+
+            <div id="messagesList"></div>
+
+        </section>
+
+    </main>
+</div>
+
+
+<script>
+
+/* LOGIN */
+
+const loginForm = document.getElementById("adminLoginForm");
+
+loginForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+
+    const errorBox = document.getElementById("loginError");
+    const loginButton = document.getElementById("loginButton");
+
+    errorBox.textContent = "";
+    loginButton.disabled = true;
+    loginButton.textContent = "Please wait...";
+
+    try {
+
+        const response = await fetch("/admin/login", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ username, password })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Invalid login details");
+        }
+
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+
+        await loadDashboard();
+        await loadMessages();
+
+    } catch(error) {
+
+        errorBox.textContent = error.message;
+
+    } finally {
+
+        loginButton.disabled = false;
+        loginButton.textContent = "Login to Dashboard";
+
+    }
+
+});
+
+
+/* DASHBOARD STATISTICS */
+
+async function loadDashboard() {
+
+    try {
+
+        const response = await fetch("/admin/dashboard");
+
+        if (response.status === 401) {
+            showLogin();
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Dashboard loading failed");
+        }
+
+        const data = await response.json();
+
+        document.getElementById("totalCustomers").textContent =
+            data.totalCustomers ?? 0;
+
+        document.getElementById("totalMessages").textContent =
+            data.totalMessages ?? 0;
+
+    } catch(error) {
+
+        console.error("Dashboard Error:", error);
+
+    }
+
+}
+
+
+/* CUSTOMER MESSAGES */
+
+async function loadMessages() {
+
+    const list = document.getElementById("messagesList");
+    const status = document.getElementById("messagesStatus");
+
+    status.textContent = "Loading messages...";
+    list.replaceChildren();
+
+    try {
+
+        const response = await fetch("/admin/messages");
+
+        if (response.status === 401) {
+            showLogin();
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load customer messages");
+        }
+
+        const messages = await response.json();
+
+        if (!Array.isArray(messages)) {
+            throw new Error("Invalid messages response");
+        }
+
+        if (messages.length === 0) {
+            status.textContent = "No customer messages yet.";
+            return;
+        }
+
+        status.textContent = messages.length + " customer messages found.";
+
+        messages.forEach(message => {
+
+            const card = document.createElement("div");
+            card.className = "message-card";
+
+            const title = document.createElement("h3");
+            title.textContent = message.name || "Customer";
+
+            const phone = document.createElement("p");
+            phone.textContent = "Phone: " + (message.phone || "Not provided");
+
+            const email = document.createElement("p");
+            email.textContent = "Email: " + (message.email || "Not provided");
+
+            const messageText = document.createElement("p");
+            messageText.textContent = "Message: " + (message.message || "");
+
+            const date = document.createElement("p");
+            date.textContent = "Date: " + (message.created_at || "Not available");
+
+            const actions = document.createElement("div");
+            actions.className = "message-actions";
+
+            if (message.email) {
+
+                const reply = document.createElement("a");
+                reply.className = "reply-btn";
+                reply.textContent = "Reply via Email";
+                reply.href = "mailto:" + message.email +
+                    "?subject=" + encodeURIComponent("Reply to your enquiry");
+
+                actions.appendChild(reply);
+
+            }
+
+            if (message.phone) {
+
+                const call = document.createElement("a");
+                call.className = "call-btn";
+                call.textContent = "Call Customer";
+                call.href = "tel:" + message.phone;
+
+                actions.appendChild(call);
+
+            }
+
+            card.append(title, phone, email, messageText, date, actions);
+            list.appendChild(card);
+
+        });
+
+    } catch(error) {
+
+        status.textContent = error.message;
+        console.error("Messages Error:", error);
+
+    }
+
+}
+
+
+/* SHOW LOGIN */
+
+function showLogin() {
+
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("loginSection").style.display = "flex";
+
+}
+
+
+/* LOGOUT */
+
+async function logout() {
+
+    try {
+
+        await fetch("/admin/logout", {
+            method: "POST"
+        });
+
+    } catch(error) {
+
+        console.error("Logout Error:", error);
+
+    } finally {
+
+        showLogin();
+
+        document.getElementById("password").value = "";
+        document.getElementById("loginError").textContent = "";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
